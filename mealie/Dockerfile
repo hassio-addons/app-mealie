@@ -1,5 +1,5 @@
 ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
-ARG MEALIE_VERSION="3.30.0"
+ARG MEALIE_VERSION="3.33.0"
 
 # hadolint ignore=DL3006
 FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
@@ -13,9 +13,9 @@ FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 # the target, an aarch64 image would run the whole Node toolchain under
 # emulation for no benefit.
 # hadolint ignore=DL3029
-FROM --platform=${BUILDPLATFORM} node:24 AS frontend
+FROM --platform=${BUILDPLATFORM} node:26 AS frontend
 ARG MEALIE_VERSION
-ARG PNPM_VERSION="12.23.0"
+ARG PNPM_VERSION="12.27.0"
 
 ENV \
     NUXT_TELEMETRY_DISABLED=1
