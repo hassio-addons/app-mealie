@@ -92,7 +92,7 @@ RUN \
         build-essential=12.12 \
         libldap2-dev=2.6.10+dfsg-1 \
         libsasl2-dev=2.1.28+dfsg1-9 \
-        libssl-dev=3.5.9-1~deb13u1 \
+        libssl-dev=3.5.10-1~deb13u1 \
         unzip=6.0-29+deb13u1 \
     \
     && uv python install "${PYTHON_VERSION}" \
@@ -146,10 +146,10 @@ RUN \
     apt-get update \
     \
     && apt-get install -y --no-install-recommends \
-        ffmpeg=7:7.1.5-0+deb13u1 \
+        ffmpeg=7:7.1.6-0+deb13u1 \
         libldap-common=2.6.10+dfsg-1 \
         libpq5=17.12-0+deb13u1 \
-        nginx=1.26.3-3+deb13u10 \
+        nginx=1.26.3-3+deb13u12 \
     \
     && rm -f -r /etc/nginx \
     \
