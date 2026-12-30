@@ -1,8 +1,8 @@
 ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
-ARG MEALIE_VERSION="3.30.0"
+ARG MEALIE_VERSION="3.33.0"
 
 # hadolint ignore=DL3006
-FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
 # Mealie's frontend is a Nuxt application that is generated up front and then
 # packaged into the Python distribution, so it has to be built before the
@@ -15,7 +15,7 @@ FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 # hadolint ignore=DL3029
 FROM --platform=${BUILDPLATFORM} node:24 AS frontend
 ARG MEALIE_VERSION
-ARG PNPM_VERSION="12.23.0"
+ARG PNPM_VERSION="12.31.0"
 
 ENV \
     NUXT_TELEMETRY_DISABLED=1
@@ -92,7 +92,7 @@ RUN \
         build-essential=12.12 \
         libldap2-dev=2.6.10+dfsg-1 \
         libsasl2-dev=2.1.28+dfsg1-9 \
-        libssl-dev=3.5.9-1~deb13u1 \
+        libssl-dev=3.5.10-1~deb13u1 \
         unzip=6.0-29+deb13u1 \
     \
     && uv python install "${PYTHON_VERSION}" \
@@ -146,10 +146,10 @@ RUN \
     apt-get update \
     \
     && apt-get install -y --no-install-recommends \
-        ffmpeg=7:7.1.5-0+deb13u1 \
+        ffmpeg=7:7.1.6-0+deb13u1 \
         libldap-common=2.6.10+dfsg-1 \
         libpq5=17.12-0+deb13u1 \
-        nginx=1.26.3-3+deb13u10 \
+        nginx=1.26.3-3+deb13u12 \
     \
     && rm -f -r /etc/nginx \
     \
