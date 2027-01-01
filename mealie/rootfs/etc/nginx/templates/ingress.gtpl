@@ -7,20 +7,6 @@ server {
     # Home Assistant compresses for the browser, and would unpack this first.
     gzip off;
 
-    # A full page load of a route that exists as a directory in the generated
-    # frontend, such as /admin/site-settings, is answered by the backend with a
-    # redirect that adds a trailing slash. It builds that address out of the
-    # request, so it comes back without the Ingress path on it.
-    #
-    # Only redirects pointing back at this app are rewritten, which leaves one
-    # to an external identity provider alone. Left absolute, NGINX would then
-    # rebuild the result around its own listening port rather than the one the
-    # browser is talking to.
-    absolute_redirect off;
-    proxy_redirect http://$http_host/ $ingress_prefix/;
-    proxy_redirect https://$http_host/ $ingress_prefix/;
-    proxy_redirect / $ingress_prefix/;
-
     # Mealie builds its URLs from the site root, which is the wrong place when
     # Home Assistant hands it out from an Ingress path instead. That path is
     # only known per request, so it is written into the page on the way past.
@@ -40,6 +26,21 @@ server {
     location / {
         allow   172.30.32.2;
         deny    all;
+
+        # A full page load of a route that exists as a directory in the
+        # generated frontend, such as /admin/site-settings, is answered by the
+        # backend with a redirect that adds a trailing slash. It builds that
+        # address out of the request, so it comes back without the Ingress path
+        # on it.
+        #
+        # Only redirects pointing back at this app are rewritten, which leaves
+        # one to an external identity provider alone. Left absolute, NGINX
+        # would then rebuild the result around its own listening port rather
+        # than the one the browser is talking to.
+        absolute_redirect off;
+        proxy_redirect http://$http_host/ $ingress_prefix/;
+        proxy_redirect https://$http_host/ $ingress_prefix/;
+        proxy_redirect / $ingress_prefix/;
 
         proxy_pass http://backend;
     }
