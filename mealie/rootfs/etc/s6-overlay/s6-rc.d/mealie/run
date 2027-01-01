@@ -33,11 +33,11 @@ export API_PORT="49000"
 # Mealie has fewer levels of its own, and wants them lowercase.
 log_level="info"
 case "$(bashio::string.lower "$(bashio::config 'log_level' 'info')")" in
-    trace|debug)        log_level="debug" ;;
-    info|notice)        log_level="info" ;;
-    warning)            log_level="warning" ;;
-    error)              log_level="error" ;;
-    fatal)              log_level="critical" ;;
+    trace | debug) log_level="debug" ;;
+    info | notice) log_level="info" ;;
+    warning) log_level="warning" ;;
+    error) log_level="error" ;;
+    fatal) log_level="critical" ;;
 esac
 export LOG_LEVEL="${log_level}"
 

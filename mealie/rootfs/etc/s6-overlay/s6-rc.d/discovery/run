@@ -14,10 +14,10 @@ bashio::net.wait_for 9001 127.0.0.1 900
 # The integration glues these together as "host:port" and expects a URL to
 # come out, so the scheme travels with the host. Plain HTTP, whatever the
 # "ssl" option says: that option never applies to this port.
-config=$(\
+config=$(
     bashio::var.json \
         host "http://$(hostname)" \
-        port "^9001" \
+        port "^9001"
 )
 
 if bashio::discovery "mealie" "${config}" > /dev/null; then
